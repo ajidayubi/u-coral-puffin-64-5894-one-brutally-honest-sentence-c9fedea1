@@ -13,7 +13,8 @@ const LINE =
 // but would not be the clean one-line text the judge is shown. The
 // brief also asks for exactly one sentence, so count the sentence
 // terminators as well: one full stop, no newlines, no extra sentences
-// hiding behind an abbreviation.
+// hiding behind an abbreviation. The em dash in the line is punctuation
+// inside the sentence, not a terminator, so it needs no special case.
 if (
   LINE.length < 1 ||
   LINE.length > 280 ||
