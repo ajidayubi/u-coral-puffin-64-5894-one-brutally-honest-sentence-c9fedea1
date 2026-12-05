@@ -10,15 +10,19 @@ const LINE =
 
 // The gate rejects a line that is only whitespace, so guard the edges
 // too: a leading or trailing space would still pass the length check
-// but would not be the clean one-line text the judge is shown.
+// but would not be the clean one-line text the judge is shown. The
+// brief also asks for exactly one sentence, so count the sentence
+// terminators as well: one full stop, no newlines, no extra sentences
+// hiding behind an abbreviation.
 if (
   LINE.length < 1 ||
   LINE.length > 280 ||
   LINE.trim().length === 0 ||
   LINE !== LINE.trim() ||
-  LINE.includes("\n")
+  LINE.includes("\n") ||
+  (LINE.match(/\./g) ?? []).length !== 1
 ) {
-  throw new Error(`entry must be one line of 1-280 characters, got ${LINE.length}`);
+  throw new Error(`entry must be one sentence of 1-280 characters, got ${LINE.length}`);
 }
 
 mkdirSync("/output", { recursive: true });
